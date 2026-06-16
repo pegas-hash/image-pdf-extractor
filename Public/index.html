@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Image Extractor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray-950 text-gray-100 min-h-screen">
+    <div class="max-w-4xl mx-auto p-6">
+        <h1 class="text-4xl font-bold text-center mb-2">📄 PDF Image Extractor</h1>
+        <p class="text-center text-gray-400 mb-8">Upload a PDF and extract all images instantly</p>
+
+        <!-- Upload Area -->
+        <div id="uploadArea"
+            class="border-2 border-dashed border-gray-600 rounded-2xl p-12 text-center hover:border-blue-500 transition-colors cursor-pointer">
+            <i class="fas fa-cloud-upload-alt text-6xl text-gray-500 mb-4"></i>
+            <p class="text-xl font-medium mb-2">Drop your PDF here</p>
+            <p class="text-gray-400 mb-4">or</p>
+            <button onclick="document.getElementById('fileInput').click()"
+                class="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-xl font-medium transition">
+                Select PDF File
+            </button>
+            <input type="file" id="fileInput" accept="application/pdf" class="hidden">
+            <p class="text-xs text-gray-500 mt-6">Maximum file size: 50MB</p>
+        </div>
+
+        <!-- Progress -->
+        <div id="progressArea" class="hidden mt-6">
+            <div class="flex items-center justify-between mb-2">
+                <p class="text-sm font-medium">Extracting images...</p>
+                <p id="progressText" class="text-sm text-gray-400">0%</p>
+            </div>
+            <div class="h-2 bg-gray-800 rounded-full overflow-hidden">
+                <div id="progressBar" class="h-full bg-blue-500 w-0 transition-all"></div>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div id="resultsArea" class="hidden mt-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-semibold">Extracted Images</h2>
+                <button onclick="downloadAll()"
+                    class="bg-green-600 hover:bg-green-700 px-5 py-2.5 rounded-xl flex items-center gap-2">
+                    <i class="fas fa-download"></i>
+                    Download All as ZIP
+                </button>
+            </div>
+
+            <div id="imageGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Images will be added here by JavaScript -->
+            </div>
+        </div>
+
+        <div id="errorMessage" class="hidden mt-6 p-4 bg-red-900/50 text-red-400 rounded-xl"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

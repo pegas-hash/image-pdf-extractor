@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+#uploadArea {
+    transition: all 0.3s ease;
+}
+
+#uploadArea:hover {
+    transform: translateY(-4px);
+}

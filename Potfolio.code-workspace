@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "../Potfolio"
+		},
+		{
+			"path": "../../pdf-image-extractor"
+		}
+	],
+	"settings": {
+		"git.ignoreLimitWarning": true,
+		"liveServer.settings.multiRootWorkspaceName": "pdf-image-extractor"
+	}
+}
